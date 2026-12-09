@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gilmar Almeida Santos — Engenharia Front-End, UX/UI &amp; Música</title>
+  <meta name="description" content="Portfólio de Gilmar Almeida Santos — Desenvolvedor Front-End, UX/UI Designer, criador do Projeto Sentinela e tecladista." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-theme-mode="light">
+  <!-- Camadas de Fundo Interativas (Reagem dinamicamente à paleta de cada foto do carrossel!) -->
+  <canvas id="bgInteractiveCanvas" aria-hidden="true"></canvas>
+  <div class="paper-grain" aria-hidden="true"></div>
+  <a class="skip-link" href="#sobre">Pular para o conteúdo principal</a>
+
+  <!-- Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-content">
+      <a href="#inicio" class="brand">
+        <span class="brand-mark">GA</span>
+        <span>Gilmar Almeida</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Navegação principal">
+        <a href="#sobre"><span class="nav-num">01</span> Sobre</a>
+        <a href="#tech"><span class="nav-num">02</span> Stack</a>
+        <a href="#sentinela"><span class="nav-num">03</span> Sentinela</a>
+        <a href="#musica"><span class="nav-num">04</span> Música</a>
+        <a href="#contato"><span class="nav-num">05</span> Contato</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="navLinks">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="inicio">
+      <div class="container">
+        <div class="hero-topline reveal">
+          <span class="badge-live">
+            <span class="pulse-dot"></span>
+            Disponível para projetos &amp; colaborações
+          </span>
+          <span class="mono-tag">VALPARAÍSO, GO — BR // 16°04'S 47°58'W</span>
+        </div>
+
+        <h1 class="hero-title reveal">
+          Gilmar<br />
+          <span class="title-indent">Almeida Santos<span class="accent-dot">.</span></span>
+        </h1>
+
+        <div class="hero-grid reveal">
+          <div class="hero-pitch">
+            <p class="hero-kicker">Front-End Engineering, UX/UI Design &amp; Direção Musical</p>
+            <p class="hero-subtitle">
+              Desenvolvedor Front-End e UX/UI Designer em formação, arquiteto de interface do <strong>Projeto Sentinela</strong> e tecladista com 7 anos de estrada entre palcos, ministérios e estúdios.
+            </p>
+            <div class="hero-cta">
+              <a href="#sentinela" class="btn btn-primary">
+                <span>Explorar Projeto Sentinela</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17L17 7M7 7h10v10"/></svg>
+              </a>
+              <a href="#sobre" class="btn btn-outline">Conhecer Minha História</a>
+            </div>
+          </div>
+
+          <dl class="spec-sheet">
+            <div class="spec-row">
+              <dt>BASE</dt>
+              <dd>Valparaíso de Goiás, GO</dd>
+            </div>
+            <div class="spec-row">
+              <dt>FORMAÇÃO</dt>
+              <dd>Desenvolvimento Front-End &amp; UX/UI Design</dd>
+            </div>
+            <div class="spec-row">
+              <dt>ATUAÇÃO</dt>
+              <dd>Comunidade das Nações &amp; Legendários BSB</dd>
+            </div>
+            <div class="spec-row">
+              <dt>CANAIS</dt>
+              <dd class="spec-links">
+                <a href="https://wa.me/5561999322422" target="_blank" rel="noopener">WhatsApp</a>
+                <a href="mailto:gilmaralmeida2010xx@gmail.com">E-mail</a>
+                <a href="https://www.instagram.com/almeidagilmar_" target="_blank" rel="noopener">Instagram</a>
+                <a href="https://github.com/GilmarEFG" target="_blank" rel="noopener">GitHub</a>
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01. Sobre + Carrossel Fotográfico Camaleão (Muda Fundo, Paleta e Tipografia do Site!) -->
+    <section class="section" id="sobre">
+      <div class="container">
+        <div class="editorial-split reveal">
+          <div class="section-meta-col">
+            <span class="section-index">01 / IDENTIDADE &amp; HISTÓRIA</span>
+            <h2>Código limpo, design com propósito e música que conecta pessoas.</h2>
+
+            <div class="bio-story">
+              <p class="manifesto-lead">
+                Sou <strong>Gilmar Almeida Santos</strong>, desenvolvedor Front-End, UX/UI Designer em formação e tecladista com cerca de 7 anos de trajetória entre palcos, ministérios e estúdios.
+              </p>
+              <p class="manifesto-sub">
+                Cresci construindo pontes entre dois mundos que exigem a mesma essência: <strong>estrutura e sensibilidade</strong>. Na tecnologia, desenho e programo interfaces centradas nas pessoas — como o <em>Projeto Sentinela</em>, pensado para trazer clareza e agilidade ao atendimento clínico em Neurologia.
+              </p>
+              <p class="manifesto-sub">
+                Na música e nas imersões ao ar livre, encontro disciplina, trabalho em equipe e intensidade criativa — seja tocando em grandes conferências na Comunidade das Nações, servindo nos desafios do Legendários Brasília ou produzindo arranjos em estúdio.
+              </p>
+            </div>
+
+
+          </div>
+
+          <!-- Carrossel Visual Interativo -->
+          <div class="photo-showcase" id="photoCarousel" role="region" aria-roledescription="carrossel" aria-label="Galeria de momentos de Gilmar Almeida">
+            <div class="carousel-stage">
+              <div class="carousel-track" id="carouselTrack">
+                <!-- Slides injetados via JS para sincronia total com paletas e fontes -->
+              </div>
+
+              <!-- Controles de Navegação -->
+              <button type="button" class="carousel-nav prev" id="prevSlideBtn" aria-label="Foto anterior">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 18l-6-6 6-6"/></svg>
+              </button>
+              <button type="button" class="carousel-nav next" id="nextSlideBtn" aria-label="Próxima foto">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18l6-6-6-6"/></svg>
+              </button>
+
+              <!-- Legenda Flutuante sobre a Foto -->
+              <div class="slide-caption-bar">
+                <div class="caption-text">
+                  <span class="mono-label" id="slideTag">01 / 09 · AO VIVO</span>
+                  <h3 id="slideTitle">Nord Stage 3 &amp; Presença de Palco</h3>
+                  <p id="slideDesc">Construção de atmosferas sonoras, timbres analógicos e direção musical ao vivo.</p>
+                </div>
+                <button type="button" class="autoplay-btn" id="autoplayToggle" aria-pressed="true" title="Pausar/Retomar rotação automática">
+                  <span id="autoplayIcon">❚❚</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Miniaturas Clicáveis (Thumbnails) -->
+            <div class="carousel-thumbs" id="carouselThumbs" role="tablist" aria-label="Selecionar foto"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. Tech & UX/UI -->
+    <section class="section section-surface" id="tech">
+      <div class="container">
+        <div class="section-header-row reveal">
+          <div>
+            <span class="section-index">02 / COMPETÊNCIAS</span>
+            <h2>Formação &amp; Stack Técnica</h2>
+          </div>
+          <p class="section-summary">Base sólida em arquitetura front-end, prototipagem de alta fidelidade e fluxo colaborativo.</p>
+        </div>
+
+        <div class="bento-tech reveal">
+          <article class="bento-card bento-education">
+            <div class="card-top">
+              <span class="pill-tag">EM ANDAMENTO</span>
+              <span class="mono-label">FRONT-END &amp; UX/UI</span>
+            </div>
+            <h3>Formação em Desenvolvimento Front-End &amp; UX/UI Design</h3>
+            <p class="edu-place">Arquitetura de Interface, Web Moderna &amp; Experiência do Usuário</p>
+            <p class="edu-desc">
+              Desenvolvimento de soluções digitais aplicadas, arquitetura de informação, design centrado no usuário, prototipagem e construção de aplicações web interativas.
+            </p>
+          </article>
+
+          <div class="skills-matrix">
+            <div class="skill-cell">
+              <span class="skill-num">01</span>
+              <h4>HTML5 &amp; CSS3</h4>
+              <p>Arquitetura semântica, CSS Grid, Flexbox, variáveis nativas e design responsivo.</p>
+            </div>
+            <div class="skill-cell">
+              <span class="skill-num">02</span>
+              <h4>JavaScript ES6+</h4>
+              <p>Manipulação de DOM, eventos assíncronos, Canvas API e lógica de estado.</p>
+            </div>
+            <div class="skill-cell">
+              <span class="skill-num">03</span>
+              <h4>UX/UI &amp; Figma</h4>
+              <p>Wireframes, fluxos clínicos, design systems, hierarquia visual e prototipagem.</p>
+            </div>
+            <div class="skill-cell">
+              <span class="skill-num">04</span>
+              <h4>Bootstrap &amp; UI Kits</h4>
+              <p>Componentização ágil, sistemas de grid e adaptação de interfaces corporativas.</p>
+            </div>
+            <div class="skill-cell">
+              <span class="skill-num">05</span>
+              <h4>Git &amp; GitHub</h4>
+              <p>Versionamento semântico, pull requests, branches e trabalho colaborativo.</p>
+            </div>
+            <div class="skill-cell">
+              <span class="skill-num">06</span>
+              <h4>VS Code &amp; Workflow</h4>
+              <p>Ambiente otimizado, depuração front-end, acessibilidade (WCAG) e performance.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. Projeto Sentinela -->
+    <section class="section" id="sentinela">
+      <div class="container">
+        <div class="section-header-row reveal">
+          <div>
+            <span class="section-index">03 / ESTUDO DE CASO</span>
+            <h2>Projeto Sentinela</h2>
+          </div>
+          <p class="section-summary">
+            Sistema web para orquestrar a jornada de atendimento em Neurologia — da recepção e triagem ao painel de chamadas na sala de espera.
+          </p>
+        </div>
+
+        <div class="case-layout reveal">
+          <div class="case-details">
+            <div class="tech-pills">
+              <span>HTML5</span>
+              <span>CSS3</span>
+              <span>JavaScript</span>
+              <span>Bootstrap</span>
+              <span>UX/UI Design</span>
+            </div>
+
+            <ul class="case-features">
+              <li>
+                <span class="feat-idx">A</span>
+                <div>
+                  <strong>Controle de acesso por perfil</strong>
+                  <p>Autenticação dedicada para recepção, enfermagem/triagem e corpo médico.</p>
+                </div>
+              </li>
+              <li>
+                <span class="feat-idx">B</span>
+                <div>
+                  <strong>Prontuário &amp; fluxo neurológico</strong>
+                  <p>Centralização de histórico clínico, agendamentos e evolução de consultas.</p>
+                </div>
+              </li>
+              <li>
+                <span class="feat-idx">C</span>
+                <div>
+                  <strong>Triagem e prescrição assistida</strong>
+                  <p>Registro estruturado de sinais vitais, prioridade e emissão de condutas.</p>
+                </div>
+              </li>
+              <li>
+                <span class="feat-idx">D</span>
+                <div>
+                  <strong>Painel TV de alto contraste</strong>
+                  <p>Interface pensada para legibilidade à distância e redução de ansiedade na espera.</p>
+                </div>
+              </li>
+            </ul>
+
+            <a href="https://samuelefg68.github.io/Projeto-Sentinela/" target="_blank" rel="noopener" class="btn btn-primary" id="btnSentinelaLink">
+              <span>Abrir Projeto Sentinela ao vivo</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17L17 7M7 7h10v10"/></svg>
+            </a>
+          </div>
+
+          <!-- Simulador Interativo Funcional -->
+          <div class="app-frame">
+            <div class="app-topbar">
+              <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <div class="app-tabs" role="tablist" aria-label="Módulos do Projeto Sentinela">
+                <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="tab-login" id="t-login" data-tab="login">01. Login</button>
+                <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-triagem" id="t-triagem" data-tab="triagem" tabindex="-1">02. Triagem</button>
+                <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-tv" id="t-tv" data-tab="tv" tabindex="-1">03. Painel TV</button>
+              </div>
+            </div>
+
+            <div class="app-viewport">
+              <div class="tab-panel active" id="tab-login" role="tabpanel" aria-labelledby="t-login">
+                <div class="sim-login">
+                  <div class="sim-header-tag">SENTINELA // NEUROLOGIA CLÍNICA</div>
+                  <h4>Autenticação Operacional</h4>
+                  <p>Clique em um perfil para simular o acesso ao turno:</p>
+                  <div class="role-selector" id="roleSelector">
+                    <button type="button" class="role-chip active" data-user="dr.almeida@sentinela.med">Neurologista</button>
+                    <button type="button" class="role-chip" data-user="triagem.enf@sentinela.med">Triagem</button>
+                    <button type="button" class="role-chip" data-user="recepcao01@sentinela.med">Recepção</button>
+                  </div>
+                  <div class="sim-field" id="simEmailField">dr.almeida@sentinela.med</div>
+                  <div class="sim-field">••••••••••••</div>
+                  <button type="button" class="sim-submit" id="simLoginBtn">Acessar Fila Clínica →</button>
+                </div>
+              </div>
+
+              <div class="tab-panel" id="tab-triagem" role="tabpanel" aria-labelledby="t-triagem" hidden>
+                <div class="sim-queue">
+                  <div class="queue-head">
+                    <div>
+                      <strong>Fila de Atendimento — Neurologia</strong>
+                      <span class="queue-sub">Clique em "Chamar na TV" para testar a integração</span>
+                    </div>
+                    <span class="live-counter">3 ativos</span>
+                  </div>
+
+                  <div class="patient-item">
+                    <div class="patient-info">
+                      <strong>#104 · Maria Helena S.</strong>
+                      <span>Triagem OK · PA 120/80 · Prioridade Normal</span>
+                    </div>
+                    <button type="button" class="call-tv-btn" data-patient="MARIA HELENA S." data-room="Consultório 02">Chamar na TV</button>
+                  </div>
+
+                  <div class="patient-item">
+                    <div class="patient-info">
+                      <strong>#105 · Carlos Eduardo M.</strong>
+                      <span>Retorno Clínico · Cefaleia crônica</span>
+                    </div>
+                    <button type="button" class="call-tv-btn" data-patient="CARLOS EDUARDO M." data-room="Consultório 01">Chamar na TV</button>
+                  </div>
+
+                  <div class="patient-item">
+                    <div class="patient-info">
+                      <strong>#106 · Ana Paula R.</strong>
+                      <span>Aguardando aferição inicial</span>
+                    </div>
+                    <span class="status-pill warn">Em triagem</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="tab-panel" id="tab-tv" role="tabpanel" aria-labelledby="t-tv" hidden>
+                <div class="sim-tv-screen">
+                  <div class="tv-top">
+                    <span class="tv-badge">CHAMADA ATUAL</span>
+                    <span class="tv-room" id="tvRoomDisplay">CONSULTÓRIO 02</span>
+                  </div>
+                  <div class="tv-name" id="tvPatientDisplay">MARIA HELENA S.</div>
+                  <div class="tv-dept">Especialidade: Neurologia Clínica</div>
+                  <div class="tv-history" id="tvHistoryDisplay">
+                    Histórico: Carlos Eduardo (Cons. 01) · Ana Paula (Triagem)
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. Carreira Musical -->
+    <section class="section section-dark" id="musica">
+      <div class="container">
+        <div class="section-header-row reveal">
+          <div>
+            <span class="section-index amber">04 / TRAJETÓRIA MUSICAL</span>
+            <h2>Tecladista, Arranjador &amp; Produtor Musical</h2>
+          </div>
+          <p class="section-summary light">
+            Cerca de 7 anos de atuação ao vivo e em estúdio, explorando timbres modernos, harmonia avançada e direção musical.
+          </p>
+        </div>
+
+        <div class="music-grid reveal">
+          <article class="music-card">
+            <span class="music-tag">MINISTÉRIOS &amp; AO VIVO</span>
+            <h3>Comunidade das Nações &amp; Legendários Brasília</h3>
+            <p>
+              Tecladista integrante em cultos, conferências e imersões de grande porte, atuando na construção de atmosferas (pads, pianos elétricos, synths) e dinâmica de banda ao vivo.
+            </p>
+          </article>
+
+          <article class="music-card">
+            <span class="music-tag">FUNDADOR &amp; SESSÕES AO VIVO</span>
+            <h3>Jam Session CN Worship &amp; Eventos</h3>
+            <p>
+              Fundador da <strong>Jam Session CN Worship</strong> (criada em 14 de novembro na CN Valparaíso), encontro dedicado à liberdade criativa, música instrumental, arranjos espontâneos e adoração entre músicos e cantores. Também participou da <strong>Escola de Profetas 2025</strong> (SP) e da gravação da <strong>Faixa 1 da LA Jam de Brasília</strong>.
+            </p>
+          </article>
+
+          <article class="music-card music-card-highlight">
+            <div class="highlight-content">
+              <span class="music-tag amber">PRODUÇÃO &amp; GRAVAÇÃO</span>
+              <h3>Single “Isaías 9”</h3>
+              <p>
+                Responsável pela gravação e produção musical completa da faixa <strong>“Isaías 9”</strong> — arranjo de teclados, design de timbres e sonoridade contemporânea.
+              </p>
+            </div>
+            <a href="https://youtu.be/WjTLHmECybg" target="_blank" rel="noopener" class="btn btn-amber" id="btnYoutubeLink">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              <span>Ouvir “Isaías 9” no YouTube</span>
+            </a>
+          </article>
+        </div>
+
+        <div class="artists-showcase reveal" aria-label="Artistas e ministérios acompanhados">
+          <div class="artists-header">
+            <span class="music-tag amber">COLABORAÇÕES &amp; PALCO</span>
+            <h3>Artistas &amp; Ministérios Acompanhados</h3>
+          </div>
+          <div class="artists-grid">
+            <div class="artist-item">
+              <strong>Luiz Arcanjo</strong>
+              <span>Trazendo a Arca</span>
+            </div>
+            <div class="artist-item">
+              <strong>Bené Gomes</strong>
+              <span>Ministério Koinonya</span>
+            </div>
+            <div class="artist-item">
+              <strong>Lavínnia</strong>
+              <span>Get Worship</span>
+            </div>
+            <div class="artist-item">
+              <strong>Anna Clara Rocha</strong>
+              <span>Adoração &amp; Ao Vivo</span>
+            </div>
+            <div class="artist-item artist-more">
+              <strong>+ Outros Artistas</strong>
+              <span>Sessões, conferências &amp; gravações</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="genre-marquee reveal" aria-label="Linguagens musicais">
+          <span>Gospel</span>
+          <span>/</span>
+          <span>R&amp;B</span>
+          <span>/</span>
+          <span>Jazz</span>
+          <span>/</span>
+          <span>MPB</span>
+          <span>/</span>
+          <span>Instrumental</span>
+          <span>/</span>
+          <span>Fusion</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. Contato -->
+    <section class="section" id="contato">
+      <div class="container">
+        <div class="contact-layout reveal">
+          <div>
+            <span class="section-index">05 / CONEXÃO</span>
+            <h2>Vamos construir algo memorável juntos.</h2>
+            <p class="section-summary">
+              Aberto para oportunidades em Desenvolvimento Front-End, UX/UI Design, gravações em estúdio e direções musicais.
+            </p>
+          </div>
+
+          <ul class="contact-directory">
+            <li>
+              <a href="https://wa.me/5561999322422" target="_blank" rel="noopener">
+                <span class="dir-label">WhatsApp Direto</span>
+                <span class="dir-value">(61) 99932-2422 ↗</span>
+              </a>
+            </li>
+            <li>
+              <a href="mailto:gilmaralmeida2010xx@gmail.com">
+                <span class="dir-label">Correio Eletrônico</span>
+                <span class="dir-value">gilmaralmeida2010xx@gmail.com ↗</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.instagram.com/almeidagilmar_" target="_blank" rel="noopener">
+                <span class="dir-label">Instagram</span>
+                <span class="dir-value">@almeidagilmar_ ↗</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://github.com/GilmarEFG" target="_blank" rel="noopener">
+                <span class="dir-label">GitHub</span>
+                <span class="dir-value">github.com/GilmarEFG ↗</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <p>© 2026 Gilmar Almeida Santos · Valparaíso, GO</p>
+      <p class="mono-label">ADAPTIVE COLOR &amp; TYPOGRAPHY ENGINE</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
